@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Cart Total</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .box {
+            border: 1px solid #aaa;
+            padding: 10px;
+            width: 300px;
+            margin: auto;
+        }
+
+        input,
+        button {
+            width: 100%;
+            margin: 4px 0;
+            padding: 5px;
+        }
+
+        .row {
+            border: 1px solid #ccc;
+            margin-top: 4px;
+            padding: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h3>Products</h3>
+        <div id="prod"></div>
+
+        <h3>Cart</h3>
+        <div id="cart"></div>
+
+        <h3>Cart Total</h3>
+        <p>Total: Rs. <span id="total">0</span></p>
+    </div>
+
+    <script>
+        var products = [
+            { name: "Guitar", price: 15000 },
+            { name: "Watch", price: 8000 }
+        ];
+
+        var cart = [];
+        var total = 0;
+
+        function displayProducts() {
+            var html = "";
+            for (var i = 0; i < products.length; i++) {
+                html += "<div class='row'>" + products[i].name + " - Rs." + products[i].price +
+                    " <button onclick='addToCart(" + i + ")'>Add</button></div>";
+            }
+            document.getElementById("prod").innerHTML = html;
+        }
+
+        function addToCart(index) {
+            // Check if item is already in cart
+            for (var i = 0; i < cart.length; i++) {
+                if (cart[i].name === products[index].name) {
+                    cart[i].qty++; // increase quantity
+                    updateTotal();
+                    showCart();
+                    return;
+                }
+            }
+            // If not in cart, add new item with qty 1
+            cart.push({ name: products[index].name, price: products[index].price, qty: 1 });
+            updateTotal();
+            showCart();
+        }
+
+        function showCart() {
+            var html = "";
+            for (var i = 0; i < cart.length; i++) {
+                var itemTotal = cart[i].price * cart[i].qty;
+                html += "<div class='row'>" + cart[i].name + " x " + cart[i].qty + " = Rs." + itemTotal + "</div>";
+            }
+            document.getElementById("cart").innerHTML = html;
+            document.getElementById("total").innerHTML = total;
+        }
+
+        function updateTotal() {
+            total = 0;
+            for (var i = 0; i < cart.length; i++) {
+                total += cart[i].price * cart[i].qty;
+            }
+        }
+
+        displayProducts();
+    </script>
+</body>
+
+</html>

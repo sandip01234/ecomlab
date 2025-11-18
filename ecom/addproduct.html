@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Products</title>
+<style>
+    * { box-sizing: border-box; }
+    body{font-family:Arial;text-align:center;margin-top:40px;}
+    .box{border:1px solid #aaa;padding:10px;width:250px;margin:auto;}
+    input,button{width:100%;margin:4px 0;padding:5px;}
+    .row{border:1px solid #ccc;margin-top:4px;padding:4px;}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h3>Add Item</h3>
+    <input id="iname" placeholder="Item Name">
+    <input id="rate" type="number" placeholder="Price">
+    <button onclick="addItem()">Add</button>
+
+    <h4>Items List</h4>
+    <div id="output"></div>
+</div>
+
+<script>
+var items = [];
+
+function addItem(){
+    var name = document.getElementById("iname").value;
+    var rate = parseFloat(document.getElementById("rate").value);
+
+    if(name.trim()==="" || isNaN(rate)) return;
+
+    var item = { itemName:name, itemPrice:rate };
+    items.push(item);
+    show();
+}
+
+function show(){
+    var out = "";
+    for(var i=0; i<items.length; i++){
+        out += "<div class='row'>" + items[i].itemName + " - Rs." + items[i].itemPrice + "</div>";
+    }
+    document.getElementById("output").innerHTML = out;
+}
+</script>
+
+</body>
+</html>

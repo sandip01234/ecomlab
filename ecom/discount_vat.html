@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Checkout</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .box {
+            border: 1px solid #aaa;
+            padding: 10px;
+            width: 300px;
+            margin: auto;
+        }
+
+        input,
+        button {
+            width: 100%;
+            margin: 4px 0;
+            padding: 5px;
+        }
+
+        .row {
+            border: 1px solid #ccc;
+            margin-top: 4px;
+            padding: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h3>Products</h3>
+        <div id="list"></div>
+
+        <h3>Cart</h3>
+        <div id="cart"></div>
+        <p>Total: Rs. <span id="total">0</span></p>
+
+        <input type="number" id="discount" placeholder="Discount (%)">
+
+        <button onclick="checkout()">Checkout</button>
+
+        <div id="resultBox"></div>
+    </div>
+
+    <script>
+        var products = [
+            { name: "GTA 5", price: 3500 },
+            { name: "FC26", price: 2200 }
+        ];
+
+        var cart = [];
+        var total = 0;
+        const VAT_RATE = 0.13;
+
+        function showProducts() {
+            var html = "";
+            for (var i = 0; i < products.length; i++) {
+                html += "<div class='row'>" + products[i].name + " - Rs." + products[i].price +
+                    " <button onclick='addCart(" + i + ")'>Add</button></div>";
+            }
+            document.getElementById("list").innerHTML = html;
+        }
+
+        function addCart(index) {
+            cart.push(products[index]);
+            total += products[index].price;
+            showCart();
+        }
+
+        function showCart() {
+            var html = "";
+            for (var i = 0; i < cart.length; i++) {
+                html += "<div class='row'>" + cart[i].name + " - Rs." + cart[i].price + "</div>";
+            }
+            document.getElementById("cart").innerHTML = html;
+            document.getElementById("total").innerHTML = total;
+        }
+
+        function checkout() {
+            var discountPercent = parseFloat(document.getElementById("discount").value) || 0;
+
+            var discountAmount = (total * discountPercent) / 100;
+            var priceAfterDiscount = total - discountAmount;
+            var vatAmount = priceAfterDiscount * VAT_RATE;
+            var finalAmount = priceAfterDiscount + vatAmount;
+
+            var resultHTML = "<h4>Billing Summary</h4>";
+            resultHTML += "<p>Total: Rs. " + total + "</p>";
+            resultHTML += "<p>Discount (" + discountPercent + "%): -Rs. " + discountAmount.toFixed(2) + "</p>";
+            resultHTML += "<p>Price After Discount: Rs. " + priceAfterDiscount.toFixed(2) + "</p>";
+            resultHTML += "<p>VAT (13%): +Rs. " + vatAmount.toFixed(2) + "</p>";
+            resultHTML += "<hr>";
+            resultHTML += "<p><b>Final Payable Amount: Rs. " + finalAmount.toFixed(2) + "</b></p>";
+
+            document.getElementById("resultBox").innerHTML = resultHTML;
+        }
+
+        showProducts();
+    </script>
+</body>
+
+</html>

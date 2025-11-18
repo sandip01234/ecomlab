@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Wishlist & Cart</title>
+<style>
+* { box-sizing: border-box; }
+body{font-family:Arial;text-align:center;margin-top:40px;}
+.box{border:1px solid #aaa;padding:10px;width:300px;margin:auto;margin-bottom:20px;}
+input,button{width:100%;margin:4px 0;padding:5px;}
+.row{border:1px solid #ccc;margin-top:4px;padding:4px;}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h3>Products</h3>
+    <div id="plist"></div>
+</div>
+
+<div class="box">
+    <h3>Wishlist</h3>
+    <div id="wishlist"></div>
+</div>
+
+<div class="box">
+    <h3>Cart</h3>
+    <div id="cart"></div>
+</div>
+
+<script>
+var products = [
+    { id: 1, name: "Jersey", price: 1200 },
+    { id: 2, name: "Boot", price: 2500 }
+];
+
+var wishlist = [];
+var cart = [];
+
+function showProducts() {
+    var html = "";
+    for (var i = 0; i < products.length; i++) {
+        html += "<div class='row'>" + products[i].name + " - Rs." + products[i].price +
+            "<button onclick='addWish(" + i + ")'>Wish</button>" +
+            "<button onclick='addCart(" + i + ")'>Add</button></div>";
+    }
+    document.getElementById("plist").innerHTML = html;
+}
+
+function addWish(index) {
+    for (var i = 0; i < wishlist.length; i++) {
+        if (wishlist[i].id == products[index].id) {
+            alert("Already in wishlist");
+            return;
+        }
+    }
+    wishlist.push(products[index]);
+    showWishlist();
+}
+
+function showWishlist() {
+    var html = "";
+    for (var i = 0; i < wishlist.length; i++) {
+        html += "<div class='row'>" + wishlist[i].name + " - Rs." + wishlist[i].price + "</div>";
+    }
+    document.getElementById("wishlist").innerHTML = html;
+}
+
+function addCart(index) {
+    for (var i = 0; i < cart.length; i++) {
+        if (cart[i].id == products[index].id) {
+            cart[i].qty++;
+            showCart();
+            return;
+        }
+    }
+    cart.push({ id: products[index].id, name: products[index].name, price: products[index].price, qty: 1 });
+    showCart();
+}
+
+function showCart() {
+    var html = "";
+    var totalCost = 0;
+
+    for (var i = 0; i < cart.length; i++) {
+        var total = cart[i].qty * cart[i].price;
+        totalCost += total;
+        html += "<div class='row'>" + cart[i].name + " x " + cart[i].qty + " = Rs." + total + "</div>";
+    }
+
+    html += "<h4>Total Cost : Rs." + totalCost + "</h4>";
+    document.getElementById("cart").innerHTML = html;
+}
+
+showProducts();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout</title>
+<style>
+* { box-sizing: border-box; }
+body{font-family:Arial;text-align:center;margin-top:40px;}
+.box{border:1px solid #aaa;padding:10px;width:250px;margin:auto;}
+button{width:100%;margin:4px 0;padding:5px;}
+.row{border:1px solid #ccc;margin-top:4px;padding:4px;}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h3>Products</h3>
+    <div id="list"></div>
+
+    <h3>Cart</h3>
+    <div id="cart"></div>
+    <p>Total: Rs. <span id="total">0</span></p>
+
+    <button onclick="checkout()">Checkout</button>
+</div>
+
+<script>
+var products = [
+    { name: "Keyboard", price: 1200 },
+    { name: "Mouse", price: 800 }
+];
+
+var cart = [];
+var total = 0;
+
+function showProducts() {
+    var html = "";
+    for (var i = 0; i < products.length; i++) {
+        html += "<div class='row'>" + products[i].name + " - Rs." + products[i].price +
+                " <button onclick='addCart(" + i + ")'>Add</button></div>";
+    }
+    document.getElementById("list").innerHTML = html;
+}
+
+function addCart(index) {
+    cart.push(products[index]);
+    total += products[index].price;
+    showCart();
+}
+
+function showCart() {
+    var html = "";
+    for (var i = 0; i < cart.length; i++) {
+        html += "<div class='row'>" + cart[i].name + " - Rs." + cart[i].price + "</div>";
+    }
+    document.getElementById("cart").innerHTML = html;
+    document.getElementById("total").innerHTML = total;
+}
+
+function checkout() {
+    alert("Your total is Rs. " + total);
+}
+
+showProducts();
+</script>
+</body>
+</html>
